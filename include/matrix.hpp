@@ -1,3 +1,5 @@
+#pragma once
+
 #include <stdexcept>
 #include <iostream>
 #include <cstddef>
@@ -95,7 +97,7 @@ typedef struct Matrix {
     }
 } Matrix;
 
-void __m_fill(Matrix& matrix, const vector<double>& data) {
+inline void __m_fill(Matrix& matrix, const vector<double>& data) {
     const size_t expected =
         static_cast<size_t>(matrix.rows) * matrix.cols;
 
@@ -107,7 +109,7 @@ void __m_fill(Matrix& matrix, const vector<double>& data) {
     }
 }
 
-Matrix __m_transpose(const Matrix& matrix) {
+inline Matrix __m_transpose(const Matrix& matrix) {
     Matrix result(matrix.cols, matrix.rows);
 
     for (int i = 0; i < matrix.rows; i++) {
@@ -119,7 +121,7 @@ Matrix __m_transpose(const Matrix& matrix) {
     return result;
 }
 
-double __m_dot(const Matrix& a, const Matrix& b) {
+inline double __m_dot(const Matrix& a, const Matrix& b) {
     bool a_is_vector = (a.rows == 1 || a.cols == 1);
     bool b_is_vector = (b.rows == 1 || b.cols == 1);
 
@@ -146,7 +148,7 @@ double __m_dot(const Matrix& a, const Matrix& b) {
     return result;
 }
 
-Matrix __m_hadamard(const Matrix& a, const Matrix& b) {
+inline Matrix __m_hadamard(const Matrix& a, const Matrix& b) {
     if (a.rows != b.rows || a.cols != b.cols) {
         throw invalid_argument("Matrices dimensions do not match.");
     }

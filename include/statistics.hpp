@@ -8,7 +8,7 @@
 
 using namespace std;
 
-double __sum(const vector<double>& data) {
+inline double __sum(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -20,7 +20,7 @@ double __sum(const vector<double>& data) {
     return result;
 }
 
-double __mean(const vector<double>& data) {
+inline double __mean(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -28,7 +28,7 @@ double __mean(const vector<double>& data) {
     return __sum(data) / data.size();
 }
 
-double __median(const vector<double>& data) {
+inline double __median(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -44,7 +44,7 @@ double __median(const vector<double>& data) {
     return (sorted[middle - 1] + sorted[middle]) / 2.0;
 }
 
-double __variance(const vector<double>& data, bool sample = false) {
+inline double __variance(const vector<double>& data, bool sample = false) {
     if (data.empty() || (sample && data.size() < 2)) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -62,7 +62,7 @@ double __variance(const vector<double>& data, bool sample = false) {
     return result / denominator;
 }
 
-double __std_deviation(const vector<double>& data, bool sample = false) {
+inline double __std_deviation(const vector<double>& data, bool sample = false) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -70,7 +70,7 @@ double __std_deviation(const vector<double>& data, bool sample = false) {
     return sqrt(__variance(data, sample));
 }
 
-vector<double> __sort(const vector<double>& data) {
+inline vector<double> __sort(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -80,7 +80,7 @@ vector<double> __sort(const vector<double>& data) {
     return sorted;
 }
 
-double __min(const vector<double>& data) {
+inline double __min(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -88,7 +88,7 @@ double __min(const vector<double>& data) {
     return *min_element(data.begin(), data.end());
 }
 
-double __max(const vector<double>& data) {
+inline double __max(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -96,7 +96,7 @@ double __max(const vector<double>& data) {
     return *max_element(data.begin(), data.end());
 }
 
-double __range(const vector<double>& data) {
+inline double __range(const vector<double>& data) {
     if (data.empty()) {
         throw invalid_argument("Data cannot be empty.");
     }
@@ -104,7 +104,7 @@ double __range(const vector<double>& data) {
     return __max(data) - __min(data);
 }
 
-double __covariance(
+inline double __covariance(
     const vector<double>& a,
     const vector<double>& b,
     bool sample = false
@@ -125,7 +125,7 @@ double __covariance(
     return result / denominator;
 }
 
-double __correlation(
+inline double __correlation(
     const vector<double>& a,
     const vector<double>& b,
     bool sample = false
